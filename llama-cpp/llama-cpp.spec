@@ -49,8 +49,8 @@ libggml.
 
 %prep
 %autosetup -n llama.cpp-%{version}
-mkdir tools/ui/dist
-tar -xzf %{SOURCE1} -C tools/ui/dist --strip-components=1
+mkdir ui/apps/chat/dist
+tar -xzf %{SOURCE1} -C ui/apps/chat/dist --strip-components=1
 
 %build
 %cmake \
