@@ -27,7 +27,8 @@ Releases start at `0.1`, so a package Fedora ships itself replaces these.
 resets `Release` to `0.1`, adds a changelog entry and commits. After pushing,
 it calls each bumped package's COPR custom webhook, listed one per line as
 `<package> <url>` in the `COPR_WEBHOOKS` secret. Running the workflow by hand
-with `rebuild` set to package names rebuilds those without a bump.
+with `rebuild` set to package names rebuilds those without a bump, and a push
+to `main` rebuilds every package whose directory it changed.
 
 COPR builds each package from this repository with the `make_srpm` method:
 `.copr/Makefile` downloads the spec's sources and packs the SRPM.
