@@ -4,7 +4,7 @@
 
 # Release stays below 1 so a Fedora package, should one appear, replaces this.
 Name:           starship
-Version:        1.27.0
+Version:        1.28.0
 Release:        0.1%{?dist}
 Summary:        Minimal, fast and customizable prompt for any shell
 License:        ISC
@@ -43,5 +43,8 @@ target/release/%{name} completions fish > %{buildroot}%{fish_completions_dir}/%{
 %{fish_completions_dir}/%{name}.fish
 
 %changelog
+* Mon Dec 07 2026 seeweedx <git.atlas138@passmail.com> - 1.28.0-0.1
+- Update to upstream v1.28.0
+
 * Sun Nov 01 2026 seeweedx <git.atlas138@passmail.com> - 1.27.0-0.1
 - Package upstream v1.27.0
