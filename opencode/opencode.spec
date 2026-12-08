@@ -31,10 +31,9 @@ BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  python3
 BuildRequires:  unzip
-BuildRequires:  zsh
 
-# opencode searches files with rg and downloads its own copy when none is on
-# PATH.
+# opencode searches files with rg. The build would otherwise download a copy
+# and embed it in the executable; --skip-ripgrep leaves it to use this one.
 Requires:       ripgrep
 
 %description
@@ -56,28 +55,18 @@ mv bun-linux-x64 bun
 export PATH=$PWD/bun:$PATH
 export HUSKY=0
 bun install --frozen-lockfile
-cd packages/opencode
+cd packages/cli
 OPENCODE_VERSION=%{version} OPENCODE_CHANNEL=prod \
-  bun --bun ./script/build.ts --single --skip-install
+  bun --bun ./script/build.ts --single --skip-install --skip-ripgrep
 
 %install
-install -Dm0755 packages/opencode/dist/opencode-linux-*/bin/opencode \
+install -Dm0755 packages/cli/dist/cli-linux-*/bin/opencode \
   %{buildroot}%{_bindir}/opencode
-# yargs picks the completion script by the shell SHELL names.
-SHELL=/bin/zsh HOME=$PWD %{buildroot}%{_bindir}/opencode completion \
-  > _opencode
-install -Dm0644 _opencode %{buildroot}%{_datadir}/zsh/site-functions/_opencode
-SHELL=/bin/bash HOME=$PWD %{buildroot}%{_bindir}/opencode completion \
-  > opencode.bash
-install -Dm0644 opencode.bash \
-  %{buildroot}%{_datadir}/bash-completion/completions/opencode
 
 %files
 %license LICENSE
 %doc README.md
 %{_bindir}/opencode
-%{_datadir}/bash-completion/completions/opencode
-%{_datadir}/zsh/site-functions/_opencode
 
 %changelog
 * Tue Dec 08 2026 seeweedx <git.atlas138@passmail.com> - 2.4.6-0.1
