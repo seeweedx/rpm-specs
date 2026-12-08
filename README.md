@@ -13,6 +13,7 @@ one project per package, built from source for Fedora on aarch64 and x86_64.
 | llama-cpp | `dnf copr enable seaweed/llama-cpp` |
 | opencode | `dnf copr enable seaweed/opencode` |
 | otter-launcher | `dnf copr enable seaweed/otter-launcher` |
+| siyuan | `dnf copr enable seaweed/siyuan` |
 | starship | `dnf copr enable seaweed/starship` |
 | wlctl | `dnf copr enable seaweed/wlctl` |
 | xdg-desktop-portal-termfilechooser | `dnf copr enable seaweed/xdg-desktop-portal-termfilechooser` |
