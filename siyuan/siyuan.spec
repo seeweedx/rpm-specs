@@ -22,11 +22,13 @@
 
 %ifarch aarch64
 %global goarch arm64
+%global electron_arch arm64
 %global builder_config electron-builder-linux-arm64.yml
 %global kernel_dir kernel-linux-arm64
 %global unpacked linux-arm64-unpacked
 %else
 %global goarch amd64
+%global electron_arch x64
 %global builder_config electron-builder-linux.yml
 %global kernel_dir kernel-linux
 %global unpacked linux-unpacked
@@ -103,7 +105,7 @@ export PATH=$PWD/../.pnpm/node_modules/.bin:$PATH
 pnpm install --frozen-lockfile --store-dir ../.pnpm-store
 pnpm run build
 pnpm run build:electron
-pnpm exec electron-builder --linux dir --%{goarch} \
+pnpm exec electron-builder --linux dir --%{electron_arch} \
   --config %{builder_config} --publish=never
 
 %install
