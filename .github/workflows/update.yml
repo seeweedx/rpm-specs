@@ -32,19 +32,24 @@ jobs:
         with:
           fetch-depth: 0
 
+      # The container runs as root, which does not own the checkout, so git
+      # refuses the repository until it is marked safe.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Bump specs
         id: bump
         if: github.event_name != 'push'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name seeweedx
           git config user.email git.atlas138@passmail.com
           echo "packages=$(./update.sh | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
 
       # A package is a top-level directory holding <name>/<name>.spec. After a
       # force push the old head may be gone, so fall back to the last commit.
+      # The diff is taken on its own so a git failure fails the step, which a
+      # failure inside the pipeline would not.
       - name: Find pushed packages
         id: pushed
         if: github.event_name == 'push'
@@ -52,7 +57,8 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=HEAD~1
-          packages=$(git diff --name-only "$BEFORE" HEAD | cut -d/ -f1 | sort -u |
+          changed=$(git diff --name-only "$BEFORE" HEAD)
+          packages=$(echo "$changed" | cut -d/ -f1 | sort -u |
             while read -r d; do if [ -f "$d/$d.spec" ]; then echo "$d"; fi; done)
           echo "packages=$(echo $packages)" >> "$GITHUB_OUTPUT"
 
