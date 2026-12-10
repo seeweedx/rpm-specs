@@ -36,7 +36,7 @@
 
 # Release stays below 1 so a Fedora package, should one appear, replaces this.
 Name:           siyuan
-Version:        3.8.12
+Version:        3.9.0
 Release:        0.1%{?dist}
 Summary:        Privacy-first personal knowledge management system
 License:        AGPL-3.0-or-later
@@ -154,5 +154,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/SiYuan-Kernel.png
 
 %changelog
+* Thu Dec 10 2026 seeweedx <git.atlas138@passmail.com> - 3.9.0-0.1
+- Update to upstream v3.9.0
+
 * Tue Dec 08 2026 seeweedx <git.atlas138@passmail.com> - 3.8.12-0.1
 - Package upstream v3.8.12
