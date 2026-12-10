@@ -15,7 +15,7 @@
 
 # Release stays below 1 so a Fedora package, should one appear, replaces this.
 Name:           opencode
-Version:        2.5.0
+Version:        2.5.1
 Release:        0.1%{?dist}
 Summary:        Open source AI coding agent for the terminal
 License:        MIT
@@ -69,6 +69,9 @@ install -Dm0755 packages/cli/dist/cli-linux-*/bin/opencode \
 %{_bindir}/opencode
 
 %changelog
+* Thu Dec 10 2026 seeweedx <git.atlas138@passmail.com> - 2.5.1-0.1
+- Update to upstream v2.5.1
+
 * Wed Dec 09 2026 seeweedx <git.atlas138@passmail.com> - 2.5.0-0.1
 - Update to upstream v2.5.0
 
