@@ -11,7 +11,7 @@ License:        MIT
 URL:            https://github.com/jesseduffield/lazygit
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  golang >= 1.26
+BuildRequires:  golang >= 1.27
 
 Requires:       git-core
 
