@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Bump each spec in upstream.tsv to its upstream's latest GitHub release, one
 # commit per package, and print the name of every package it bumped. Release
-# goes back to 0.1, which keeps it below a Fedora package should one appear.
+# goes back to .1 after its integer part, which each spec sets once: 0 keeps it
+# below a Fedora package should one appear, and a spec carrying patches Fedora
+# lacks uses 100 to stay above Fedora's build of the same version, whose
+# release climbs with every rebuild.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -31,8 +34,9 @@ while IFS=$'\t' read -r name repo prefix; do
 		sed -i -E "s/^(%global nightly ).*/\1$nightly/" "$spec"
 	fi
 
-	sed -i -E "s/^(Version:[[:space:]]+).*/\1$latest/; s/^(Release:[[:space:]]+)[^%]*/\10.1/" "$spec"
-	sed -i "/^%changelog$/a * $date $author - $latest-0.1\n- Update to upstream $tag\n" "$spec"
+	sed -i -E "s/^(Version:[[:space:]]+).*/\1$latest/; s/^(Release:[[:space:]]+[0-9]+)[^%]*/\1.1/" "$spec"
+	release=$(sed -n -E 's/^Release:[[:space:]]+([^%]*).*/\1/p' "$spec")
+	sed -i "/^%changelog$/a * $date $author - $latest-$release\n- Update to upstream $tag\n" "$spec"
 	git add "$spec"
 	git commit -q -m "$name: update to $latest"
 	echo "$name"
