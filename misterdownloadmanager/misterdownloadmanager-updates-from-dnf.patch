@@ -1,0 +1,25 @@
+From: seeweedx <git.atlas138@passmail.com>
+Date: Sun, 13 Dec 2026 05:30:00 +0800
+Subject: [PATCH] Leave updates of an rpm install to its package manager
+
+An install rpm owns counted as upstream's own .rpm, which Update now
+replaces with the release's linux-x86_64.rpm. A COPR build is updated by
+dnf, and on aarch64 that file would not even run, so treat it as another
+package manager's install, as pacman's already is.
+---
+ crates/tools/src/update.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/crates/tools/src/update.rs b/crates/tools/src/update.rs
+--- a/crates/tools/src/update.rs
++++ b/crates/tools/src/update.rs
+@@ -148,7 +148,8 @@ fn linux_package(exe: &Path, owns: &dyn Fn(&str, &[&str]) -> bool) -> Install {
+     if owns("dpkg-query", &["--search", path]) {
+         Install::Deb
+     } else if owns("rpm", &["--query", "--file", path]) {
+-        Install::Rpm
++        // COPR build: dnf updates it, not upstream's x86-64 .rpm.
++        Install::System
+     } else if owns("pacman", &["--query", "--owns", path])
+         || exe.parent() == Some(Path::new("/usr/bin"))
+     {
