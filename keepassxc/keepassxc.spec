@@ -1,10 +1,12 @@
 # KeePassXC 2.8 requires Qt 6, which is unavailable on EPEL 8.
 
-# Fedora's rawhide spec, rebuilt for releases that still ship 2.7. Release stays
-# below 1 so Fedora's own 2.8 build replaces this once it reaches them.
+# Fedora's spec with the patches below, which Fedora's own build lacks. Release
+# sorts above Fedora's build of the same version so dnf keeps this one. The
+# Qt Requires pins the exact Qt this was built against, so each Qt update in
+# Fedora needs a rebuild here.
 Name:           keepassxc
 Version:        2.8.0
-Release:        0.2%{?dist}
+Release:        3.1%{?dist}
 Summary:        Cross-platform password manager
 License:        GPL-2.0-or-later AND BSD-2-Clause AND MIT AND CC0-1.0 AND Apache-2.0 AND LGPL-2.0-only AND LGPL-2.1-only
 URL:            https://keepassxc.org/
@@ -182,6 +184,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/org.%{nam
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Sun Dec 13 2026 seeweedx <git.atlas138@passmail.com> - 2.8.0-3.1
+- Rebuild for Qt 6.12
+- Sort above Fedora's 2.8.0-3, which lacks the patches
+
 * Fri Nov 06 2026 seeweedx <git.atlas138@passmail.com> - 2.8.0-0.2
 - Backport upstream PR 13831 to keep AutoOpen from raising Quick Unlock prompts
 - Save Quick Unlock credentials for databases unlocked by AutoOpen
