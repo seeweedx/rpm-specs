@@ -5,6 +5,7 @@ one project per package, built from source for Fedora on aarch64 and x86_64.
 
 | Package | Install | Last build |
 | --- | --- | --- |
+| automatic-timezoned | `dnf copr enable seaweed/automatic-timezoned` | [![automatic-timezoned](https://copr.fedorainfracloud.org/coprs/seaweed/automatic-timezoned/package/automatic-timezoned/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/seaweed/automatic-timezoned/package/automatic-timezoned/) |
 | bluetui | `dnf copr enable seaweed/bluetui` | [![bluetui](https://copr.fedorainfracloud.org/coprs/seaweed/bluetui/package/bluetui/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/seaweed/bluetui/package/bluetui/) |
 | cclip | `dnf copr enable seaweed/cclip` | [![cclip](https://copr.fedorainfracloud.org/coprs/seaweed/cclip/package/cclip/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/seaweed/cclip/package/cclip/) |
 | fsel | `dnf copr enable seaweed/fsel` | [![fsel](https://copr.fedorainfracloud.org/coprs/seaweed/fsel/package/fsel/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/seaweed/fsel/package/fsel/) |
