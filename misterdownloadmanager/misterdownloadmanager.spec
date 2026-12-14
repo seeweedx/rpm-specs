@@ -5,7 +5,7 @@
 
 # Release stays below 1 so a Fedora package, should one appear, replaces this.
 Name:           misterdownloadmanager
-Version:        0.5.2
+Version:        0.6.0
 Release:        0.1%{?dist}
 Summary:        Download manager with segmented downloads, torrents and videos
 License:        GPL-3.0-or-later
@@ -113,5 +113,8 @@ done
 /usr/lib64/mozilla/native-messaging-hosts/*.json
 
 %changelog
+* Mon Dec 14 2026 seeweedx <git.atlas138@passmail.com> - 0.6.0-0.1
+- Update to upstream v0.6.0
+
 * Sun Dec 13 2026 seeweedx <git.atlas138@passmail.com> - 0.5.2-0.1
 - Package upstream v0.5.2
