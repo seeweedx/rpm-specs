@@ -21,6 +21,14 @@ BuildRequires:  cargo
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc
 BuildRequires:  rust >= 1.95
+# Since 0.6.0 the HTTP client builds its own BoringSSL (btls-sys): git applies
+# the crate's patches to it, CMake and a C++ compiler build it, and bindgen
+# needs libclang for its bindings and clang to find the compiler's headers.
+BuildRequires:  clang
+BuildRequires:  clang-devel
+BuildRequires:  cmake
+BuildRequires:  gcc-c++
+BuildRequires:  git-core
 
 # The window loads these at run time rather than linking them: EGL and GL draw
 # it, and without libxkbcommon-x11 it panics at start under X11, which it
