@@ -11,7 +11,7 @@ License:        MIT
 URL:            https://github.com/jesseduffield/lazygit
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  golang >= 1.27
+BuildRequires:  golang >= 1.26
 
 Requires:       git-core
 
@@ -21,6 +21,12 @@ cherry-picks and resolves conflicts from a single screen.
 
 %prep
 %autosetup
+# Fedora 44 stays on Go 1.26. lazygit and the vendored go-gh declare go 1.27
+# but build and vet clean with 1.26, so lower the directives there.
+%if 0%{?fedora} && 0%{?fedora} < 45
+sed -i -E 's/^go 1\.27(\.[0-9]+)?$/go 1.26/' go.mod
+sed -i -E 's/^(## explicit; go )1\.27(\.[0-9]+)?$/\11.26/' vendor/modules.txt
+%endif
 
 %build
 go build -mod=vendor -trimpath -buildmode=pie \
