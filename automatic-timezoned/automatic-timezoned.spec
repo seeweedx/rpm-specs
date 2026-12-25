@@ -4,7 +4,7 @@
 
 # Release stays below 1 so a Fedora package, should one appear, replaces this.
 Name:           automatic-timezoned
-Version:        2.0.179
+Version:        2.0.180
 Release:        0.1%{?dist}
 Summary:        Daemon that sets the system timezone from GeoClue's location
 License:        GPL-3.0-only
@@ -132,6 +132,9 @@ EOF
 %config(noreplace) %{_sysconfdir}/geoclue/conf.d/90-%{name}.conf
 
 %changelog
+* Fri Dec 25 2026 seeweedx <git.atlas138@passmail.com> - 2.0.180-0.1
+- Update to upstream v2.0.180
+
 * Sat Dec 19 2026 seeweedx <git.atlas138@passmail.com> - 2.0.179-0.1
 - Update to upstream v2.0.179
 
