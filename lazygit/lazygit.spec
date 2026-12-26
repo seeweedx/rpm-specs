@@ -4,7 +4,7 @@
 
 # Release stays below 1 so a Fedora package, should one appear, replaces this.
 Name:           lazygit
-Version:        0.68.0
+Version:        0.69.0
 Release:        0.1%{?dist}
 Summary:        Simple terminal UI for git commands
 License:        MIT
@@ -42,6 +42,9 @@ install -Dm0755 %{name} %{buildroot}%{_bindir}/%{name}
 %{_bindir}/%{name}
 
 %changelog
+* Sat Dec 26 2026 seeweedx <git.atlas138@passmail.com> - 0.69.0-0.1
+- Update to upstream v0.69.0
+
 * Sat Dec 12 2026 seeweedx <git.atlas138@passmail.com> - 0.68.0-0.1
 - Update to upstream v0.68.0
 
