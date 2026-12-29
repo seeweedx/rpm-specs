@@ -4,7 +4,7 @@
 
 # Release stays below 1 so a Fedora package, should one appear, replaces this.
 Name:           tombi
-Version:        1.12.10
+Version:        1.12.11
 Release:        0.1%{?dist}
 Summary:        TOML formatter, linter and language server
 License:        MIT
@@ -53,6 +53,9 @@ target/release/%{name} --version | grep -q '^%{name} %{version} '
 %{fish_completions_dir}/%{name}.fish
 
 %changelog
+* Tue Dec 29 2026 seeweedx <git.atlas138@passmail.com> - 1.12.11-0.1
+- Update to upstream v1.12.11
+
 * Mon Dec 28 2026 seeweedx <git.atlas138@passmail.com> - 1.12.10-0.1
 - Update to upstream v1.12.10
 
