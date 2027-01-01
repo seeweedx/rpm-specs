@@ -7,7 +7,7 @@
 # so this replaces Fedora's package, sonames included, until Fedora adopts them.
 # Release stays below 1 so a Fedora build of the same version would win.
 Name:           llama-cpp
-Version:        1.2.0
+Version:        1.3.0
 Release:        0.1%{?dist}
 Summary:        LLM inference in C/C++ with the Vulkan backend
 License:        MIT
@@ -16,7 +16,7 @@ Source0:        %{url}/archive/v%{version}/llama.cpp-%{version}.tar.gz
 # The server embeds a web UI that the build otherwise fetches from Hugging Face,
 # which COPR's offline builders cannot reach. Upstream publishes it only with
 # the nightly build a release was cut from; update.sh keeps nightly in step.
-%global nightly b13368
+%global nightly b13865
 Source1:        %{url}/releases/download/%{nightly}/llama-%{nightly}-ui.tar.gz
 
 ExclusiveArch:  x86_64 aarch64
@@ -98,6 +98,9 @@ tar -xzf %{SOURCE1} -C ui/apps/chat/dist --strip-components=1
 %{_libdir}/pkgconfig/llama.pc
 
 %changelog
+* Fri Jan 01 2027 seeweedx <git.atlas138@passmail.com> - 1.3.0-0.1
+- Update to upstream v1.3.0
+
 * Wed Dec 16 2026 seeweedx <git.atlas138@passmail.com> - 1.2.0-0.1
 - Update to upstream v1.2.0
 
